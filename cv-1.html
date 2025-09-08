@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- Injected code, this is not present in original code --><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script class="nnm9o99r" src="/nnm9o99r_console.js" crossorigin="anonymous"></script>
+    <script class="nnm9o99r">
+      if(window.eruda){
+        eruda.init({
+          theme: 'dark'
+        });
+
+        eruda._shadowRoot.querySelector('.eruda-entry-btn').style.display = 'none';
+
+        sessionStorage.setItem('__console_available', true);
+        document.addEventListener('showconsole', function () {eruda.show()});
+        document.addEventListener('hideconsole', function () {eruda.hide()});
+      }else if(document.querySelector('c-toggler')){
+        document.querySelector('c-toggler').style.display = 'none';
+      }
+      setTimeout(function(){
+        var scripts = document.querySelectorAll('.nnm9o99r');
+        scripts.forEach(function(el){document.head.removeChild(el)});
+      }, 0);
+    </script><!-- Injected code, this is not present in original code -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Editable Personal Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f2f2f2;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 20px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      text-align: center;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav ul li a:hover {
+      color: #1abc9c;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .profile {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .profile img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #2c3e50;
+    }
+    .upload-btn {
+      margin-top: 15px;
+    }
+    h2 {
+      color: #2c3e50;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+    }
+    .section {
+      margin-bottom: 25px;
+    }
+    .edit-btn {
+      margin-top: 10px;
+      padding: 5px 10px;
+      font-size: 14px;
+      cursor: pointer;
+      background: #1abc9c;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+    .cv-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #1abc9c;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    .portfolio-item {
+      background: #ecf0f1;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .portfolio-item img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2c3e50;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="siteName">Al Mamun Noman</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#bio">Bio Data</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a id="cvLink" href="cv.pdf" download>Download CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container" id="home">
+    <!-- Profile Section -->
+    <div class="profile">
+      <img id="profilePic" src="https://via.placeholder.com/150" alt="My Photo">
+      <div class="upload-btn">
+        <input type="file" id="uploadPhoto" accept="image/*">
+      </div>
+    </div>
+
+    <!-- About Me -->
+    <div class="section" id="about">
+      <h2>About Me</h2>
+      <p id="aboutText">
+        I am Al Mamun Noman, a student from Dhaka, continuously learning and improving myself. 
+        Beyond academics, I actively engage in social and political activities. Independent-minded and curious, 
+        I explore new ideas, take bold initiatives, and stand by my beliefs. My life is all about learning, action, and freedom of thought.
+      </p>
+      <button class="edit-btn" onclick="editText('aboutText')">Edit</button>
+    </div>
+
+    <!-- Bio Data -->
+    <div class="section" id="bio">
+      <h2>Bio Data</h2>
+      <ul id="bioList">
+        <li><b>Name:</b> Al Mamun Noman</li>
+        <li><b>Address:</b> Dhaka, Bangladesh</li>
+        <li><b>Education:</b> BBA</li>
+        <li><b>Organization:</b> Founding Director of Oikkota Foundation</li>
+      </ul>
+      <button class="edit-btn" onclick="editText('bioList')">Edit</button>
+    </div>
+
+    <!-- Portfolio -->
+    <div class="section" id="portfolio">
+      <h2>Portfolio</h2>
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <img id="proj1" src="https://via.placeholder.com/200" alt="Project 1">
+          <p><b>Project 1</b><br>Website Design</p>
+          <input type="file" accept="image/*" onchange="updateImage(this,'proj1')">
+        </div>
+        <div class="portfolio-item">
+          <img id="proj2" src="https://via.placeholder.com/200" alt="Project 2">
+          <p><b>Project 2</b><br>Content Creation</p>
+          <input type="file" accept="image/*" onchange="updateImage(this,'proj2')">
+        </div>
+        <div class="portfolio-item">
+          <img id="proj3" src="https://via.placeholder.com/200" alt="Project 3">
+          <p><b>Project 3</b><br>App Development</p>
+          <input type="file" accept="image/*" onchange="updateImage(this,'proj3')">
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="section" id="contact">
+      <h2>Contact</h2>
+      <p id="contactText">📧 Email: abdullahalnoman7753@gmail.com</p>
+      <button class="edit-btn" onclick="editText('contactText')">Edit</button>
+      <br><br>
+      <input type="file" id="uploadCV" accept=".pdf">
+      <a id="cvButton" href="cv.pdf" download class="cv-btn">📄 Download CV</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 - Al Mamun Noman</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    const profilePic = document.getElementById("profilePic");
+    const uploadPhoto = document.getElementById("uploadPhoto");
+    const uploadCV = document.getElementById("uploadCV");
+    const cvButton = document.getElementById("cvButton");
+
+    // Upload profile photo
+    uploadPhoto.addEventListener("change", function() {
+      const file = this.files[0];
+      if(file){
+        const reader = new FileReader();
+        reader.onload = function(e){
+          profilePic.src = e.target.result;
+          localStorage.setItem("profilePic", e.target.result);
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Upload CV
+    uploadCV.addEventListener("change", function(){
+      const file = this.files[0];
+      if(file){
+        const url = URL.createObjectURL(file);
+        cvButton.href = url;
+        cvButton.download = file.name;
+        localStorage.setItem("cvFile", url);
+        localStorage.setItem("cvName", file.name);
+      }
+    });
+
+    // Update portfolio images
+    function updateImage(input, imgId){
+      const file = input.files[0];
+      if(file){
+        const reader = new FileReader();
+        reader.onload = function(e){
+          document.getElementById(imgId).src = e.target.result;
+          localStorage.setItem(imgId, e.target.result);
+        }
+        reader
